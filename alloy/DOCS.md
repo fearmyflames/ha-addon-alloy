@@ -71,7 +71,9 @@ YAML, a `!secret` reference works too.
   CAs.
 - It applies to the Loki push. Metrics scrape and remote write are unchanged.
 - It is ignored with `raw_config`: set `tls_config` in your own `loki.write`.
-- The `alloy-host` variant gets this option once it moves to this base.
+- For host metrics, use an `alloy-host` release with this option in its form
+  and a base image of 1.23.0.7 or later. Updating the standard add-on alone
+  does not update the host variant.
 - Never paste a private key. The add-on refuses anything but certificates.
 
 ## Debug UI

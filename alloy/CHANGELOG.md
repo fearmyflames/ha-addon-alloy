@@ -19,8 +19,10 @@ heading.
 ## 1.23.0.7
 
 New option `loki_ca_pem`: the certificate of your own CA, for a Loki served
-over https with a certificate no public CA signed. Without it nothing changes.
-Grafana Alloy 1.23.0 is unchanged.
+over HTTPS with a certificate no public CA signed. Without it nothing changes.
+Thanks to [fearmyflames](https://github.com/sporqist/ha-addon-alloy/pull/57)
+for adding this. The host variant will pick it up when it updates its base
+image. Grafana Alloy 1.23.0 is unchanged.
 
 ## 1.23.0.6
 

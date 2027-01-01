@@ -325,7 +325,10 @@ if [ -n "${loki_ca_bodies}" ]; then
     loki_ca=""
     while IFS= read -r body; do
         cert=$(printf -- '-----BEGIN CERTIFICATE-----\n%s\n-----END CERTIFICATE-----' "$(fold -w 64 <<< "${body}")")
-        openssl x509 -noout >/dev/null 2>&1 <<< "${cert}" || refuse_ca
+        # Parse stdin only. OpenSSL also opens the system bundle by default,
+        # which the generator's AppArmor profile does not grant. Scope this
+        # setting to the parser so Alloy's TLS verification is unaffected.
+        SSL_CERT_FILE=/dev/null openssl x509 -noout >/dev/null 2>&1 <<< "${cert}" || refuse_ca
         # \n as two characters: the escape inside an Alloy string.
         loki_ca+="${cert//$'\n'/\\n}\\n"
         loki_ca_count=$((loki_ca_count + 1))
